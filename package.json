@@ -1,22 +1,43 @@
 {
   "name": "polygons-generator",
   "version": "2.0.0",
-  "description": "",
+  "description": "Generate polygons around a point, as raw points, GeoJSON, WKT or a path string",
   "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.js"
+    },
+    "./dist/*.js": "./dist/*.js",
+    "./dist/*": "./dist/*.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "build": "tsc",
+    "prepublishOnly": "npm test && npm run build",
     "test": "jest"
   },
   "keywords": [
     "polygon",
     "geography",
-    "generator"
+    "generator",
+    "geojson",
+    "wkt"
   ],
   "repository": {
     "type": "git",
     "url": "git+https://github.com/omerl13/polygons-generator.git"
   },
-  "author": "",
+  "author": "Omer Levi",
   "license": "ISC",
   "bugs": {
     "url": "https://github.com/omerl13/polygons-generator/issues"
