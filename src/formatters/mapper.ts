@@ -20,13 +20,7 @@ class FormatterMapper {
   };
 
   static getFormatter(format: PolygonFormat): Formatter {
-    const formatter = this.#mapping[format];
-    if (!formatter) {
-      throw new RangeError(
-        `Unknown format: ${format}. Expected one of PolygonFormat.Raw, PolygonFormat.GeoJSON, PolygonFormat.WKT, PolygonFormat.Path`
-      );
-    }
-    return formatter;
+    return this.#mapping[format];
   }
 }
 

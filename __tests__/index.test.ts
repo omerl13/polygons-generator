@@ -5,6 +5,13 @@ describe("PolygonGenerator", () => {
   const lat = -0.1;
   const lon = 51.09;
 
+  it("Works with no options at all", () => {
+    const result = new PolygonGenerator().generate(lat, lon, 1, 4);
+
+    expect(result).toHaveLength(5);
+    expect(result[0]).toEqual(result[4]);
+  });
+
   it("Returns a closed polygon", () => {
     const result = new PolygonGenerator({ format: PolygonFormat.Raw }).generate(lat, lon, 1, 6) as number[][];
 

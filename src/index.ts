@@ -24,28 +24,12 @@ class PolygonGenerator<F extends PolygonFormat = PolygonFormat.Raw, R = FormatRe
   #customFormatter: Options<F, R>["customFormatter"];
 
   constructor({ format, customFormatter, randomize }: Options<F, R> = {}) {
-    if (customFormatter !== undefined && typeof customFormatter !== "function") {
-      throw new TypeError("customFormatter must be a function");
-    }
     this.#format = format ?? PolygonFormat.Raw;
     this.#randomize = randomize ?? true;
     this.#customFormatter = customFormatter;
   }
 
   generate(lat: number, lon: number, radius: number, pointsNum = 10): R {
-    if (!Number.isFinite(lat) || lat < -90 || lat > 90) {
-      throw new RangeError(`lat must be a finite number between -90 and 90, got ${lat}`);
-    }
-    if (!Number.isFinite(lon) || lon < -180 || lon > 180) {
-      throw new RangeError(`lon must be a finite number between -180 and 180, got ${lon}`);
-    }
-    if (!Number.isFinite(radius) || radius < 0) {
-      throw new RangeError(`radius must be a finite number >= 0, got ${radius}`);
-    }
-    if (!Number.isInteger(pointsNum) || pointsNum < 3) {
-      throw new RangeError(`pointsNum must be an integer >= 3, got ${pointsNum}`);
-    }
-
     const latRad = lat * DEG_TO_RAD;
     const lonRad = lon * DEG_TO_RAD;
     const radiusToEarth = radius / R_EARTH_KM;
