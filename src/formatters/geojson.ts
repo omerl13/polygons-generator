@@ -1,7 +1,21 @@
 import { Formatter } from "./formatter";
 
+type GeoJSONPolygonFeatureCollection = {
+  type: "FeatureCollection";
+  features: [
+    {
+      type: "Feature";
+      properties: Record<string, never>;
+      geometry: {
+        type: "Polygon";
+        coordinates: number[][][];
+      };
+    },
+  ];
+};
+
 class GeoJSONFormatter extends Formatter {
-  format(points: number[][]) {
+  format(points: number[][]): GeoJSONPolygonFeatureCollection {
     return {
       type: "FeatureCollection",
       features: [
@@ -19,3 +33,4 @@ class GeoJSONFormatter extends Formatter {
 }
 
 export { GeoJSONFormatter };
+export type { GeoJSONPolygonFeatureCollection };

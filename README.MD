@@ -3,7 +3,20 @@
 
 Generate polygons around a point
 
+Requires Node.js 20 or newer.
+
+```bash
+npm install polygons-generator
+```
+
+Points are returned as `[lon, lat]` pairs, and the polygon is closed: the
+first point is repeated at the end. `generate(lat, lon, radiusKm, numberOfPoints)`
+takes the radius in kilometres and defaults to 10 points.
+
 ### Options
+
+All options are optional, so `new PolygonGenerator()` works and defaults to
+the raw format with randomization on.
 
 | Name            | Description                                      | Values                                                                                      | default value     |
 | --------------- | ------------------------------------------------ | ------------------------------------------------------------------------------------------- | ----------------- |

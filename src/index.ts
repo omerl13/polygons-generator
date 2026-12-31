@@ -1,27 +1,35 @@
 import { FormatterMapper, PolygonFormat } from "./formatters/mapper";
+import type { GeoJSONPolygonFeatureCollection } from "./formatters/geojson";
 
 const RAD_TO_DEG = 180 / Math.PI;
 const DEG_TO_RAD = Math.PI / 180;
 const R_EARTH_KM = 6371;
 
-type Options = {
-  format?: PolygonFormat;
+/** Result type produced by each built-in format. */
+type FormatResult<F extends PolygonFormat> = F extends PolygonFormat.GeoJSON
+  ? GeoJSONPolygonFeatureCollection
+  : F extends PolygonFormat.WKT | PolygonFormat.Path
+    ? string
+    : number[][];
+
+type Options<F extends PolygonFormat = PolygonFormat.Raw, R = FormatResult<F>> = {
+  format?: F;
   randomize?: boolean;
-  customFormatter?: (points: number[][]) => unknown;
+  customFormatter?: (points: number[][]) => R;
 };
 
-class PolygonGenerator {
+class PolygonGenerator<F extends PolygonFormat = PolygonFormat.Raw, R = FormatResult<F>> {
   #format: PolygonFormat;
   #randomize: boolean;
-  #customFormatter: Options["customFormatter"];
+  #customFormatter: Options<F, R>["customFormatter"];
 
-  constructor({ format, customFormatter, randomize }: Options) {
+  constructor({ format, customFormatter, randomize }: Options<F, R> = {}) {
     this.#format = format ?? PolygonFormat.Raw;
     this.#randomize = randomize ?? true;
     this.#customFormatter = customFormatter;
   }
 
-  generate(lat: number, lon: number, radius: number, pointsNum = 10): unknown {
+  generate(lat: number, lon: number, radius: number, pointsNum = 10): R {
     const latRad = lat * DEG_TO_RAD;
     const lonRad = lon * DEG_TO_RAD;
     const radiusToEarth = radius / R_EARTH_KM;
@@ -34,7 +42,7 @@ class PolygonGenerator {
       ? this.#tunedRandomize(radius, pointsNum)
       : (x: number) => x;
 
-    const points = [];
+    const points: number[][] = [];
 
     for (let i = 0; i < pointsNum; i++) {
       const bearing = DEG_TO_RAD + (2 * Math.PI * -i) / pointsNum;
@@ -46,12 +54,12 @@ class PolygonGenerator {
     return this.#formatResults(points);
   }
 
-  #formatResults(results: number[][]): unknown {
+  #formatResults(results: number[][]): R {
     if (this.#customFormatter) {
       return this.#customFormatter(results);
     }
 
-    return FormatterMapper.getFormatter(this.#format).format(results);
+    return FormatterMapper.getFormatter(this.#format).format(results) as R;
   }
 
   #tunedRandomize(radius: number, pointsNum: number): (x: number) => number {
@@ -67,3 +75,4 @@ class PolygonGenerator {
 }
 
 export { PolygonGenerator, PolygonFormat };
+export type { Options, FormatResult, GeoJSONPolygonFeatureCollection };
