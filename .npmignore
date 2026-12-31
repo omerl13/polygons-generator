@@ -1,0 +1,4 @@
+__tests__
+.github
+jest.config.js
+tsconfig.json
